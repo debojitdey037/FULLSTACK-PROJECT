@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎬 MovieVault - Error</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="nav-brand">🎬 MovieVault</a>
+    <a href="/movies/add" class="btn btn-primary">+ Add Movie</a>
+  </nav>
+
+  <main class="container">
+    <div class="error-page">
+      <h1 class="error-code"><%= status %></h1>
+      <p class="error-msg"><%= message %></p>
+      <a href="/movies" class="btn btn-primary">🏠 Back to Movies</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>🎬 MovieVault &copy; <%= new Date().getFullYear() %> — Made with ❤️ by Debojit!</p>
+  </footer>
+</body>
+</html>

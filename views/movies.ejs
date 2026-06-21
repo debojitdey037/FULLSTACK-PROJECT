@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎬 MovieVault - All Movies</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="nav-brand">🎬 MovieVault</a>
+    <a href="/movies/add" class="btn btn-primary">+ Add Movie</a>
+  </nav>
+
+  <main class="container">
+
+    <div class="page-header">
+      <h1>🎬 Movie Collection <span class="count-badge"><%= totalCount %> movies</span></h1>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <form action="/movies" method="GET" class="search-bar">
+      <input
+        type="text"
+        name="search"
+        placeholder="Search by title or director..."
+        value="<%= search %>"
+        class="input-field"
+      />
+      <select name="genre" class="input-field select-field">
+        <option value="All" <%= selectedGenre === 'All' ? 'selected' : '' %>>All Genres</option>
+        <% genres.forEach(g => { %>
+          <option value="<%= g %>" <%= selectedGenre === g ? 'selected' : '' %>><%= g %></option>
+        <% }) %>
+      </select>
+      <select name="sort" class="input-field select-field">
+        <option value="newest"      <%= selectedSort === 'newest'      ? 'selected' : '' %>>Newest First</option>
+        <option value="name_asc"    <%= selectedSort === 'name_asc'    ? 'selected' : '' %>>Name A–Z</option>
+        <option value="rating_desc" <%= selectedSort === 'rating_desc' ? 'selected' : '' %>>Top Rated</option>
+        <option value="rating_asc"  <%= selectedSort === 'rating_asc'  ? 'selected' : '' %>>Lowest Rated</option>
+        <option value="year_desc"   <%= selectedSort === 'year_desc'   ? 'selected' : '' %>>Latest Year</option>
+        <option value="year_asc"    <%= selectedSort === 'year_asc'    ? 'selected' : '' %>>Oldest Year</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Search</button>
+      <a href="/movies" class="btn btn-secondary">Reset</a>
+    </form>
+
+    <!-- Movie Table -->
+    <% if (movies.length === 0) { %>
+      <div class="empty-state">
+        <p>😕 No movies found. <a href="/movies/add">Add one now!</a></p>
+      </div>
+    <% } else { %>
+      <div class="table-wrapper">
+        <table class="movie-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Movie Name</th>
+              <th>Director</th>
+              <th>Genre</th>
+              <th>Year</th>
+              <th>Rating</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% movies.forEach((movie, index) => { %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td class="movie-name"><%= movie.name %></td>
+                <td><%= movie.director %></td>
+                <td><span class="genre-tag"><%= movie.genre %></span></td>
+                <td><%= movie.releaseYear %></td>
+                <td>
+                  <span class="rating-badge <%= movie.rating >= 8 ? 'badge-success' : movie.rating >= 5 ? 'badge-warning' : 'badge-danger' %>">
+                    ⭐ <%= movie.rating %>/10
+                  </span>
+                </td>
+                <td class="actions">
+                  <a href="/movies/edit/<%= movie._id %>" class="btn btn-edit">Edit</a>
+                  <a href="/movies/delete/<%= movie._id %>"
+                     class="btn btn-delete"
+                     onclick="return confirm('Delete \'<%= movie.name %>\'?')">Delete</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+
+  </main>
+
+  <footer class="footer">
+    <p>🎬 MovieVault &copy; <%= new Date().getFullYear() %> — Made with ❤️ by Debojit!</p>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎬 MovieVault - Add Movie</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="nav-brand">🎬 MovieVault</a>
+    <a href="/movies/add" class="btn btn-primary">+ Add Movie</a>
+  </nav>
+
+  <main class="container">
+
+    <div class="page-header">
+      <h1>➕ Add New Movie</h1>
+      <a href="/movies" class="btn btn-secondary">← Back</a>
+    </div>
+
+    <% if (errors.length > 0) { %>
+      <div class="alert alert-error">
+        <ul>
+          <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <div class="form-card">
+      <form action="/movies/add" method="POST">
+
+        <div class="form-group">
+          <label for="name">Movie Name</label>
+          <input type="text" id="name" name="name" class="input-field"
+                 value="<%= old.name || '' %>" placeholder="e.g. Inception" required />
+        </div>
+
+        <div class="form-group">
+          <label for="director">Director</label>
+          <input type="text" id="director" name="director" class="input-field"
+                 value="<%= old.director || '' %>" placeholder="e.g. Christopher Nolan" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="genre">Genre</label>
+            <select id="genre" name="genre" class="input-field select-field" required>
+              <option value="" disabled selected>Select Genre</option>
+              <% genres.forEach(g => { %>
+                <option value="<%= g %>" <%= old.genre === g ? 'selected' : '' %>><%= g %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="releaseYear">Release Year</label>
+            <input type="number" id="releaseYear" name="releaseYear" class="input-field"
+                   value="<%= old.releaseYear || '' %>" placeholder="e.g. 2010"
+                   min="1888" max="<%= new Date().getFullYear() + 2 %>" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rating">Rating (1–10)</label>
+            <input type="number" id="rating" name="rating" class="input-field"
+                   value="<%= old.rating || '' %>" placeholder="e.g. 8.8"
+                   min="1" max="10" step="0.1" required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">💾 Save Movie</button>
+          <a href="/movies" class="btn btn-secondary">Cancel</a>
+        </div>
+
+      </form>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>🎬 MovieVault &copy; <%= new Date().getFullYear() %> — Made with ❤️ by Debojit!</p>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>
